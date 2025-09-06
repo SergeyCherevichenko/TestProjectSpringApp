@@ -1,13 +1,11 @@
 package uz.cherevichenkosn.cafeordersystem.controller;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import uz.cherevichenkosn.cafeordersystem.entity.Status;
-import uz.cherevichenkosn.cafeordersystem.facade.OrderFacade;
 import uz.cherevichenkosn.cafeordersystem.dto.order_admin_dto.OrderAdminResponse;
 import uz.cherevichenkosn.cafeordersystem.dto.order_admin_dto.OrderStatusUpdateRequest;
-
+import uz.cherevichenkosn.cafeordersystem.entity.Status;
+import uz.cherevichenkosn.cafeordersystem.interfaces.IOrderFacade;
 
 import java.util.List;
 
@@ -15,7 +13,8 @@ import java.util.List;
 @RequestMapping("/api/admin/orders")
 @RequiredArgsConstructor
 public class AdminOrderController {
-    private final OrderFacade orderFacade;
+
+    private final IOrderFacade orderFacade;
 
     @GetMapping
     public List<OrderAdminResponse> getAllOrders() {

@@ -4,19 +4,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import uz.cherevichenkosn.cafeordersystem.dto.dish_service_dto.DishResponse;
-import uz.cherevichenkosn.cafeordersystem.facade.DishFacade;
-
+import uz.cherevichenkosn.cafeordersystem.interfaces.IDishFacade;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/dishes") // лучше множественное число
+@RequestMapping("/api/dishes")
 @RequiredArgsConstructor
 public class DishController {
 
-    private final DishFacade dishFacade;
-
-
+    private final IDishFacade dishFacade;
 
     @GetMapping("/{id}")
     public ResponseEntity<DishResponse> getDishById(@PathVariable Long id) {
@@ -32,6 +29,4 @@ public class DishController {
     public ResponseEntity<List<DishResponse>> getAllDishes() {
         return ResponseEntity.ok(dishFacade.getAllDishes());
     }
-
-
 }

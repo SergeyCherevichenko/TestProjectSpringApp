@@ -5,8 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientAddRequest;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientUpdateRequest;
 import uz.cherevichenkosn.cafeordersystem.dto.client_admin_dto.ClientAdminResponse;
-import uz.cherevichenkosn.cafeordersystem.facade.ClientFacade;
-
+import uz.cherevichenkosn.cafeordersystem.interfaces.IClientFacade;
 
 import java.util.List;
 
@@ -14,7 +13,8 @@ import java.util.List;
 @RequestMapping("/api/admin/clients")
 @RequiredArgsConstructor
 public class AdminClientController {
-    private final ClientFacade clientFacade;
+
+    private final IClientFacade clientFacade;
 
     @PostMapping
     public ClientAdminResponse addClient(@RequestBody ClientAddRequest request) {
@@ -44,4 +44,3 @@ public class AdminClientController {
         return clientFacade.updateClientByAdmin(id, request);
     }
 }
-

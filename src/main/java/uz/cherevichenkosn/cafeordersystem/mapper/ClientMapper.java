@@ -4,6 +4,7 @@ import uz.cherevichenkosn.cafeordersystem.dto.client_admin_dto.ClientAdminAddReq
 import uz.cherevichenkosn.cafeordersystem.dto.client_admin_dto.ClientAdminResponse;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientAddRequest;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientResponse;
+import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientUpdateRequest;
 import uz.cherevichenkosn.cafeordersystem.entity.Client;
 
 import java.util.List;
@@ -11,12 +12,21 @@ import java.util.List;
 public class ClientMapper {
 
     // ====== обычные пользователи ======
-    public static Client toEntity(ClientAddRequest request, String encodedPassword) {
+    public static Client toEntity(ClientAddRequest request) {
         Client client = new Client();
         client.setName(request.name());
         client.setPhoneNumber(request.phoneNumber());
         client.setEmail(request.email());
-        client.setPassword(encodedPassword);
+        client.setPassword(request.password());
+        return client;
+    }
+
+    public static Client toEntity(ClientUpdateRequest request) {
+        Client client = new Client();
+        client.setName(request.name());
+        client.setPhoneNumber(request.phoneNumber());
+        client.setEmail(request.email());
+        client.setPassword(request.password());
         return client;
     }
 
@@ -36,12 +46,12 @@ public class ClientMapper {
     }
 
     // ====== для админа ======
-    public static Client toEntity(ClientAdminAddRequest request, String encodedPassword) {
+    public static Client toEntity(ClientAdminAddRequest request) {
         Client client = new Client();
         client.setName(request.name());
         client.setPhoneNumber(request.phoneNumber());
         client.setEmail(request.email());
-        client.setPassword(encodedPassword);
+        client.setPassword(request.password());
         return client;
     }
 

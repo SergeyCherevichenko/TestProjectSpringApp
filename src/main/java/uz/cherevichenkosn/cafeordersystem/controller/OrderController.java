@@ -5,8 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import uz.cherevichenkosn.cafeordersystem.dto.order_service_dto.*;
-import uz.cherevichenkosn.cafeordersystem.facade.ClientFacade;
-import uz.cherevichenkosn.cafeordersystem.facade.OrderFacade;
+import uz.cherevichenkosn.cafeordersystem.interfaces.IClientFacade;
+import uz.cherevichenkosn.cafeordersystem.interfaces.IOrderFacade;
 
 import java.util.List;
 
@@ -15,8 +15,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class OrderController {
 
-    private final OrderFacade orderFacade;
-    private final ClientFacade clientFacade; // для поиска clientId по email
+    private final IOrderFacade orderFacade;
+    private final IClientFacade clientFacade; // для поиска clientId по email
 
     private Long getClientIdFromAuth(Authentication authentication) {
         String email = authentication.getName();

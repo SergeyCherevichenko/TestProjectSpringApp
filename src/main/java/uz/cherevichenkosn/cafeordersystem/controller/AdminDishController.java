@@ -5,8 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import uz.cherevichenkosn.cafeordersystem.dto.dish_service_dto.DishAddRequest;
 import uz.cherevichenkosn.cafeordersystem.dto.dish_service_dto.DishResponse;
 import uz.cherevichenkosn.cafeordersystem.dto.dish_service_dto.DishUpdateRequest;
-import uz.cherevichenkosn.cafeordersystem.facade.DishFacade;
-
+import uz.cherevichenkosn.cafeordersystem.interfaces.IDishFacade;
 
 import java.util.List;
 
@@ -14,7 +13,8 @@ import java.util.List;
 @RequestMapping("/api/admin/dishes")
 @RequiredArgsConstructor
 public class AdminDishController {
-    private final DishFacade dishFacade;
+
+    private final IDishFacade dishFacade;
 
     @PostMapping
     public DishResponse addDish(@RequestBody DishAddRequest request) {
@@ -39,4 +39,3 @@ public class AdminDishController {
         return dishFacade.getAllDishes();
     }
 }
-

@@ -6,14 +6,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientResponse;
 import uz.cherevichenkosn.cafeordersystem.dto.client_service_dto.ClientUpdateRequest;
-import uz.cherevichenkosn.cafeordersystem.facade.ClientFacade;
+import uz.cherevichenkosn.cafeordersystem.interfaces.IClientFacade;
 
 @RestController
 @RequestMapping("/api/clients")
 @RequiredArgsConstructor
 public class ClientController {
 
-    private final ClientFacade clientFacade;
+    private final IClientFacade clientFacade;
 
     @PutMapping("/me")
     public ResponseEntity<ClientResponse> updateMyInfo(
